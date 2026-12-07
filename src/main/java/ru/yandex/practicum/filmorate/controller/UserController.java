@@ -17,7 +17,7 @@ public class UserController {
 
     private final Collection<User> users = new ArrayList<>();
 
-    private int nextId = 0;
+    private int nextId = 1;
 
     @PostMapping
     public User create(@Valid @RequestBody User user) {

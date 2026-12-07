@@ -17,7 +17,7 @@ public class FilmController {
 
     private final Collection<Film> films = new ArrayList<>();
 
-    private int nextId = 0;
+    private int nextId = 1;
 
     @PostMapping
     public Film create(@Valid @RequestBody Film film) {
