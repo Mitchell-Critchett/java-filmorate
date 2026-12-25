@@ -39,6 +39,7 @@ public class UserService {
         return userStorage.findAll();
     }
 
+    //Перенёс проверку выше чтобы сразу проверять самого себя
     public void addFriend(int id, int friendId) {
         if (id == friendId) {
             throw new ValidationException(
