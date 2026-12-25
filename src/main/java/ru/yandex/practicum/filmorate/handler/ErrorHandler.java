@@ -1,5 +1,6 @@
 package ru.yandex.practicum.filmorate.handler;
 
+import jakarta.validation.ValidationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,7 +9,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import ru.yandex.practicum.filmorate.handler.exceptions.NotFoundException;
-import ru.yandex.practicum.filmorate.handler.exceptions.ValidationException;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -34,9 +34,9 @@ public class ErrorHandler {
                 .body(Map.of("error", errors));
     }
 
-    @ExceptionHandler(ValidationException.class)
+    @ExceptionHandler
     public ResponseEntity<Map<String, String>> handleCustomValidation(
-            ValidationException e) {
+            ru.yandex.practicum.filmorate.handler.exceptions.ValidationException e) {
 
         log.warn("Ошибка валидации: {}", e.getMessage());
 
@@ -48,10 +48,9 @@ public class ErrorHandler {
     @ExceptionHandler({
             HttpMessageNotReadableException.class,
             MethodArgumentTypeMismatchException.class,
-            jakarta.validation.ValidationException.class
+            ValidationException.class
     })
-    public ResponseEntity<Map<String, String>> handleBadRequest(
-            Exception e) {
+    public ResponseEntity<Map<String, String>> handleBadRequest(Exception e) {
 
         log.warn("Некорректный запрос: {}", e.getMessage());
 

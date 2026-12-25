@@ -40,14 +40,14 @@ public class UserService {
     }
 
     public void addFriend(int id, int friendId) {
-        User user = userStorage.findById(id);
-        User friend = userStorage.findById(friendId);
-
         if (id == friendId) {
             throw new ValidationException(
                     "Нельзя добавить самого себя в друзья"
             );
         }
+
+        User user = userStorage.findById(id);
+        User friend = userStorage.findById(friendId);
 
         user.getFriends().add(friendId);
         friend.getFriends().add(id);
